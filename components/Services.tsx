@@ -1,26 +1,32 @@
-import { SERVICES } from "@/lib/content";
+import { SERVICES, SWATCHES } from "@/lib/content";
 
 export function Services() {
   return (
-    <section className="bg-paper px-[4vw] py-[12vh]">
-      <div className="flex flex-wrap items-baseline justify-between gap-y-3">
-        <h2 className="display text-[clamp(36px,8.4vw,132px)]">CO</h2>
-        <h2 className="display text-[clamp(36px,8.4vw,132px)]">NABÍZÍME</h2>
-      </div>
+    <section className="pb-24 md:pb-32">
+      <div className="container-page">
+        <h2 className="type-display text-[clamp(28px,3.4vw,40px)] leading-[1.1]">
+          Co nabízíme
+        </h2>
 
-      <ul className="mt-16">
-        {SERVICES.map((service) => (
-          <li
-            key={service.name}
-            className="-mx-[4vw] flex items-baseline justify-between gap-6 border-t border-rule px-[4vw] py-6 last:border-b transition-colors hover:bg-ink hover:text-paper"
-          >
-            <span className="text-[clamp(26px,4.6vw,72px)] uppercase tracking-[-0.05em] leading-none">
-              {service.name}
-            </span>
-            <span className="nav-meta shrink-0 text-right">{service.detail}</span>
-          </li>
-        ))}
-      </ul>
+        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {SERVICES.map((service) => (
+            <li
+              key={service.name}
+              className="overflow-hidden rounded-lg border border-hairline bg-surface"
+            >
+              <div
+                className="h-16"
+                style={{ backgroundColor: SWATCHES[service.swatch] }}
+                aria-hidden="true"
+              />
+              <div className="p-6">
+                <h3 className="type-display text-[22px] leading-[1.27]">{service.name}</h3>
+                <p className="mt-2 text-[16px] leading-[1.5] text-ink-secondary">{service.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

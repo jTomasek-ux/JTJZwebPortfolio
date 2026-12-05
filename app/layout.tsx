@@ -28,18 +28,18 @@ const neueHaas = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "KUBIC STUDIO — Digital-first design studio",
+  title: "Kubic Studio — Digital-first design studio",
   description:
-    "KUBIC STUDIO is a digital-first design studio. Brand identity, web design, art direction, motion, and digital products.",
+    "Kubic Studio is a digital-first design studio in Prague. Websites for architecture offices — brand identity, web design, art direction, motion, and digital products.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
-      className={`${wallnutt.className} ${wallnutt.variable} ${neueHaas.variable} h-full antialiased`}
+      lang="cs"
+      className={`${neueHaas.className} ${wallnutt.variable} ${neueHaas.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-paper text-ink">
+      <body className="min-h-full bg-canvas-soft text-ink">
         <SiteChrome>
           {children}
           <Footer />
