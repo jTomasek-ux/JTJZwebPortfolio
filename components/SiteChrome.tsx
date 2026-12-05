@@ -6,18 +6,25 @@ import { Header } from "@/components/Header";
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const [overDark, setOverDark] = useState(false);
+  const [overDark, setOverDark] = useState(pathname === "/");
 
   useEffect(() => {
-    const section = document.getElementById("beliefs");
-    if (!section) {
+    const sections = ["hero", "beliefs"]
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null);
+
+    if (sections.length === 0) {
       setOverDark(false);
       return;
     }
 
     const onScroll = () => {
-      const rect = section.getBoundingClientRect();
-      setOverDark(rect.top < 72 && rect.bottom > 72);
+      setOverDark(
+        sections.some((section) => {
+          const rect = section.getBoundingClientRect();
+          return rect.top < 72 && rect.bottom > 72;
+        }),
+      );
     };
 
     onScroll();
